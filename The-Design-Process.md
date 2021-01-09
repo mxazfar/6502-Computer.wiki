@@ -36,6 +36,10 @@ This tells us that the implied addressing method takes in just the opcode and no
 
 Looking at the instruction time in memory cycles, we can see that the implied addressing takes two clock cycles. This can dispel all concerns regarding errors. 
 
+The hardware configuration at this point can be seen in the schematic below. For ease of reading, the makeshift logic analyzer was left out of the drawing. 
+
+![](https://github.com/mxazfar/6502-Computer/blob/main/Initial%20hardware%20configuration.png)
+
 This approach of hard coding the data values using resistors worked to certify that my hardware setup up to this point was correct. My next goal was to get some human-readable output from the machine. 
 
 ## Introducing A ROM
