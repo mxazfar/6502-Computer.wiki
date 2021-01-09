@@ -2,7 +2,7 @@ As previously stated, this project follows Ben Eater's general 6502 layout close
 
 Even though I used the same hardware, my process was different from Ben Eater's. I took a hierarchical and modular approach to the development of the computer, setting goals for myself and building those goals as I progressed through the build. 
 
-### Understanding The Microprocessor
+## Understanding The Microprocessor
 
 I spent a lot of time with the datasheet for the 6502. My first goal was to get it to predictably execute NOP instructions. In other words, my first goal was to sucessfully make it to do nothing. 
 
@@ -11,6 +11,8 @@ In order to read the values on the data and address bus of the 6502, I would nee
 ![alt text](https://github.com/mxazfar/6502-Computer/blob/main/W65C02S%20Pinout.png?raw=true)
 
 The first thing I did after setting up my makeshift logic analyzer was connect power and ground to the IC on pins 8 and 21 respectively on the pinout diagram above. Connecting up my logic analyzer, I saw nothing, as expected. There were many pins on the IC that needed to be set for normal operation.
+
+### Initial Hardware Configuration
 
 First off, I needed to give the MPU a clock signal. I planned on using a one megahertz crystal oscillator for the clock; this would prove to be way too fast to be picked up by my logic analyzer, so I decided to cheaply hook up a button to the clock input to step through the program. The PHI2 pin on the MPU is the input for the clock cycle. The datasheet gives us the following information regarding the pin.
 
@@ -36,7 +38,7 @@ Looking at the instruction time in memory cycles, we can see that the implied ad
 
 This approach of hard coding the data values using resistors worked to certify that my hardware setup up to this point was correct. My next goal was to get some human-readable output from the machine. 
 
-### Introducing A ROM
+## Introducing A ROM
 
 I needed a place to store more complex code. This is where the ROM came into play.
 
@@ -77,4 +79,4 @@ with open("rom.bin", "w") as out_file:
 
 After writing this to the EEPROM and powering up the computer, the output behaved as expected after the reset button was pushed. This told me that the processor is able to retrieve the location of the reset vector from the ROM correctly, ensuring that the ROM had been set up correctly.
 
-### Blinking Some LEDs
+## Blinking Some LEDs
