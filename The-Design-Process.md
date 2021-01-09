@@ -18,7 +18,7 @@ First off, I needed to give the MPU a clock signal. I planned on using a one meg
 
 This means that I could step through the MPU's program execution and observe the results slowly. After this, I took a look at the interrupt pins on the chip. The interrupt request line (IRQB) and the nonmaskable interrupt (NMIB) are both used to trigger interrupt events. These are active low signals; leaving the values floating could result in the processor continuously calling interrupts, so I decided to tie these pins high. 
 
-Lastly, I tied the RDY and BE pins high as well. RDY allows the processor to run, and BE allows the data and address busses to output their values. 
+Lastly, I tied the RDY, BE and RESB pins high as well. RDY allows the processor to run, BE allows the data and address busses to output their values, and RESB is used to reset the processor. 
 
 After this, I powered the MPU back up and read the values off of the busses. Stepping through the clock, I saw what I expected. The microprocessor was hopping around and accessing various different addresses and reading and writing various different data. This is likely because there was no program; the MPU turned on, and executed the first instruction it read on the data lines. 
 
