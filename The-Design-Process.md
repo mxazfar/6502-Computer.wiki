@@ -1,5 +1,3 @@
-As previously stated, this project follows Ben Eater's general 6502 layout closely. Given the nature of 8-bit computing, there really aren't many wildly different hardware configurations. The program essentially has to be stored on an EEPROM given the addressing of the 6502. The selection of the RAM chip is more or less arbitrary, but this specific IC worked well because it's pinout is the exact same as the 28C256. This made the breadboard prototyping stage a lot easier, which was the bulk of the process. The VIA is pretty much essential, as it is designed to work with the microprocessor and presents no timing issues or other complications. The selection of the LCD has some leeway, as it is purely arbitrary and solely used for human-readable output; if that isn't required, then the LCD module is pointless and can be removed. 
-
 Even though I used the same hardware, my process was different from Ben Eater's. I took a hierarchical and modular approach to the development of the computer, setting goals for myself and building those goals as I progressed through the build. 
 
 ## Understanding The Microprocessor
