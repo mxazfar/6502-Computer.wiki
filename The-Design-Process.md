@@ -86,3 +86,10 @@ The hardware configuration with the ROM set up can be seen below.
 ![](https://github.com/mxazfar/6502-Computer/blob/main/Hardware%20configuration%20with%20EEPROM.png)
 
 ## Blinking Some LEDs
+
+
+With the ROM set up, I wanted to produce some output that I could actually see and read. I considered wiring the data lines to LEDs and try to make some predictable output, but I quickly realized this wouldn't work. The data bus puts whatever it's reading or writing on the lines, meaning I would be seeing the instructions on the LEDs as well. I needed to bring the Virtual Interface Adapter into play. 
+
+The pinout for the 65c22 VIA can be seen below. 
+
+![](https://github.com/mxazfar/6502-Computer/blob/main/W65C22%20Pinout.png)
