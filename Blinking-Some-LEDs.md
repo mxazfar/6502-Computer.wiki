@@ -14,4 +14,28 @@ The memory map for the VIA can be seen above. This tells us that the RS3-RS0 pin
 
 Addresses 0x8000 and 0xFFFF were reserved for the ROM, so I had the lower half of the address space to work with here. I needed to have a sizable portion of the address space to save for the RAM, and I also didn't want to add any more hardware than I needed to. Conveniently, I already had the inverted output of A15 from the processor, so I wired this to CS2B. Then, I wired A14 directly to CS1. This made it so the VIA's address space spanned from 0x4000 to 0x7FFF. This was WAY more space than I needed, but it worked for the time being. 
 
-I decided to tie the first four address pins on the processor to the four register select pins on the VIA. This made it so addresses 0x4000-0x400F were the actual functional addresses for the VIA.
+I decided to tie the first four address pins on the processor to the four register select pins on the VIA. This made it so addresses 0x4000-0x400F were the actual functional addresses for the VIA. To read the outputs, I wired some LEDs from PB7-PB0 to ground. This would tell me what was on Port A of the VIA.
+
+With this set, I was ready to start working in assembly to blink some LEDs. In order to make the code readable by the microprocessor, I needed an assembler that would convert my code into machine code. I decided to use [vasm](http://sun.hasenbraten.de/vasm/), the same assembler that Ben used. I would write all of my code in Xcode and then call the assembler from the terminal to do its work. This particular assembler is capable of producing a binary image that I can write to my ROM, which makes life a lot easier. 
+
+The code below is used to blink 8 LEDs in an alternating pattern. 
+
+```assembly
+  lda #$ff ; Initialize Data Direction Register B as output
+  sta $4002
+
+  lda #$ff ; Initialize Data Direction Register A as output
+  sta $4003
+
+loop:
+
+  lda #$AA ; Output 0xAA on Port A
+  sta $4000
+
+  lda #$55 ; Output 0x55 on Port A
+  sta $4000
+
+  jmp loop
+```
+
+Both of the Data Direction registers were set to output; this ensured that the data being sent to the VIA was being output. The actual output code just sent the data that needed to be output to Port B using its address. In my actual code, I set labels for the DDRA/B and PORTA/B, as it is used very often and working with labels is a lot easier than remembering the exact addresses. The jump instruction is used to constantly blink the lights. This creates an infinite loop, with the lights alternating. 
