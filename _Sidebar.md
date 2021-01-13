@@ -6,3 +6,4 @@
 
 - [[The Parts]]
 - [[The Design Process]]
+  - [[Understanding the Microprocessor]]
