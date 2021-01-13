@@ -1,5 +1,3 @@
-# Designing the Computer
-
 The Western Design Center is the sole producer of the 6502 microprocessor. They also produce other interfacing ICs to help facilitate the I/O functions of the processor using the interrupts located on the processor.
 
 - W65C02S6TPG-14 [Datasheet](https://www.westerndesigncenter.com/wdc/documentation/w65c02s.pdf) and [Jameco Link](https://www.jameco.com/z/W65C02S6TPG-14-Western-Design-Center-MPU-8-Bit-14MHz-65KB-Memory-40-Pin-PDIP_2143638.html)  
