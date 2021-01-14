@@ -6,7 +6,7 @@ The pinout for the 65c22 VIA can be seen below.
 
 At first, the pinout seems overwhelming--there's a lot going on here and a lot of pins to consider. Right off the bat, the PAx and PBx series of pins can be evaluated in context to be the data register pins. These are connected to shift registers internally that store data that is sent to the IC. The CBx and CAx series of pins are used for interfacing with peripheral devices such as buttons and switches. Like the 6502, the Dx pins are used for data.
 
-I was only concerned with the chip select, data, and clock pins. In order to talk to the VIA, I needed to make sure that all of the chip select pins were set. There are two on this chip; CS1, which is active high, and CS2B, which is active low. I needed to find some address space in my computer that I could allocate to this I/O handling. 
+I was only concerned with the chip select, data, and clock pins. The PHI2 signal from the processor could be fed directly into the PHI2 signal for the VIA. In order to talk to the VIA, I needed to make sure that all of the chip select pins were set. There are two on this chip; CS1, which is active high, and CS2B, which is active low. I needed to find some address space in my computer that I could allocate to this I/O handling. 
 
 ![](https://github.com/mxazfar/6502-Computer/blob/main/65C22%20Memory%20Map.png)
 
@@ -38,4 +38,8 @@ loop:
   jmp loop
 ```
 
+The actual steps to assemble this code through the terminal/command prompt can be found in the Vasm documentation. 
+
 Both of the Data Direction registers were set to output; this ensured that the data being sent to the VIA was being output. The actual output code just sent the data that needed to be output to Port B using its address. In my actual code, I set labels for the DDRA/B and PORTA/B, as it is used very often and working with labels is a lot easier than remembering the exact addresses. The jump instruction is used to constantly blink the lights. This creates an infinite loop, with the lights alternating. 
+
+At this point in the project, the hardware was getting closer and closer to taking its final shape. The schematic below shows the configuration up to this point. 
