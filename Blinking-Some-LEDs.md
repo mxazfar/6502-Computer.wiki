@@ -43,3 +43,5 @@ The actual steps to assemble this code through the terminal/command prompt can b
 Both of the Data Direction registers were set to output; this ensured that the data being sent to the VIA was being output. The actual output code just sent the data that needed to be output to Port B using its address. In my actual code, I set labels for the DDRA/B and PORTA/B, as it is used very often and working with labels is a lot easier than remembering the exact addresses. The jump instruction is used to constantly blink the lights. This creates an infinite loop, with the lights alternating. 
 
 At this point in the project, the hardware was getting closer and closer to taking its final shape. The schematic below shows the configuration up to this point. 
+
+![](https://github.com/mxazfar/6502-Computer/blob/main/Hardware%20configuration%20with%20VIA.png)
