@@ -11,4 +11,4 @@
   - [[Understanding the Microprocessor]]
   - [[Introducing a ROM]]
   - [[Blinking Some LEDs]]
-  - [[Adding RAM And a Clock]]
+  - [[Adding RAM and a Clock]]
