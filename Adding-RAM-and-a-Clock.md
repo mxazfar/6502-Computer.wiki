@@ -18,4 +18,10 @@ The schematic below shows my configuration of the 555 timer.
 
 Since I'm building everything on breadboards for prototyping, I decided to dedicate a board for the variable and step clock. For stepping, I used the button configuration that I've had up to now. For variable, I used the circuit above, with pin 3 as the output. I had a jumper tied from the PHI2 pin on the processor to whichever clock I was using at the time. This made it so I didn't need to use as much hardware and saved both time and money. 
 
-Now that I had a clock that could help me run through more complex programs, I needed to set my goals accordingly. 
+Now that I had a clock that could help me run through more complex programs, I needed to set my goals accordingly. My next goal was to write efficient code that can interface with the LCD display module and print something. Efficient code meant that I would likely need conditional branch instructions and other instructions that would need to use the stack. 
+
+Looking at the datasheet for the 6502, the stack is located in addresses 0x0100 through 0x01FF. This address space wasn't included in the ROM or the VIA, so it overlapped into the RAM address space. In order to use the stack and conditional jump instructions, I needed to set up my RAM on the hardware end. The pinout for the RAM chip I'm using can be seen below. 
+
+![](https://github.com/mxazfar/6502-Computer/blob/main/RAM%20Pinout.png)
+
+This has the exact same pinout as the EEPROM, which made my breadboarding business a lot easier. The only challenge I had was to ensure that the chip was only active and outputting data when it was being addressed. For my memory map, RAM is located in 0x0000 through 0x3FFF. The end of the address space, 0x4000, is 0b0100000000000000. This meant that I only needed to check the last two bits of the address to ensure that they were both set accordingly. In this case, I needed them both to be set to zero. 
